@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Synexa · EEI · July 2026</title>
+<title>Synexa · EEI · August 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,7 +29,6 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh}
 
-/* HEADER */
 .hdr{position:sticky;top:0;z-index:100;background:rgba(15,16,20,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:0 36px;display:flex;align-items:center;justify-content:space-between;height:54px}
 .hdr-l{display:flex;align-items:center;gap:14px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px rgba(212,176,112,.4)}
@@ -48,29 +47,18 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .sec-title{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ink);letter-spacing:-.015em;line-height:1.15}
 .sec-sub{font-size:13px;color:var(--ink-2);line-height:1.55;margin-top:6px}
 
-/* ═══ COVER ═══ */
 .cover{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:48px 56px;margin-bottom:64px;box-shadow:var(--shadow)}
 .cover-eyebrow{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.18em;text-transform:lowercase;margin-bottom:32px;font-weight:500}
-.cover-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:flex-start}
-.cover-l{padding-right:8px}
-.cover-num{font-family:var(--serif);font-size:108px;font-weight:600;color:var(--accent);line-height:.95;letter-spacing:-.04em;margin-bottom:14px;text-shadow:0 0 60px rgba(212,176,112,.15)}
-.cover-num .pct{font-size:60px;vertical-align:top;margin-left:-8px;font-weight:500;opacity:.7}
-.cover-lbl{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink);line-height:1.25;letter-spacing:-.01em;max-width:340px}
-.cover-lbl em{font-style:italic;color:var(--ink-2);font-weight:400}
-.cover-r{display:flex;flex-direction:column;gap:28px;padding-top:22px}
-.cover-stat-l{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px;font-weight:500}
-.cover-stat-v{font-family:var(--serif);font-size:32px;font-weight:500;color:var(--ink);line-height:1.05;letter-spacing:-.015em}
-.cover-stat-v .unit{font-family:var(--serif);font-size:14px;color:var(--muted);font-weight:400;margin-left:6px;font-style:italic}
-.cover-stat-v .pl{font-family:var(--sans);font-size:13px;color:var(--ink-2);font-weight:400;margin-left:10px}
 .cover-foot{margin-top:48px;padding-top:24px;border-top:1px solid var(--rule)}
 .cover-foot-h{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--muted);margin-bottom:10px}
 .cover-foot-list{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--ink-2);line-height:1.55}
 .cover-foot-list .item{display:flex;gap:10px;align-items:flex-start}
 .cover-foot-list .marker{color:var(--accent);font-family:var(--mono);font-size:11px;flex-shrink:0;margin-top:3px}
+.cover-foot-list .marker.flag{color:var(--nva)}
+.cover-foot-list .marker.watch{color:var(--ve)}
 .cover-foot-list .item strong{color:var(--ink);font-weight:500}
 .cover-foot-list .item .ann{font-style:italic;color:var(--muted);font-size:12px;margin-left:6px}
 
-/* ═══ SANKEY FUNNEL ═══ */
 .fn-section{position:relative}
 .fn-mode-row{display:flex;justify-content:flex-end;margin-bottom:14px;align-items:center;gap:14px}
 .fn-mode-hint{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
@@ -81,37 +69,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 
 .fn-card{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:36px 28px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .fn-svg-wrap{width:100%;overflow-x:auto;overflow-y:hidden}
-.fn-svg{width:100%;min-width:920px;height:auto;display:block}
-
-/* Sankey flow path styles */
-.fn-flow{transition:opacity .25s,filter .25s}
-.fn-flow.muted{opacity:.35}
-.fn-stage{cursor:default;transition:transform .25s cubic-bezier(.22,1,.36,1)}
-.fn-stage.clickable{cursor:pointer}
-.fn-stage.clickable:hover{transform:translateY(-3px)}
-.fn-stage.clickable:hover .fn-stage-num{fill:var(--accent)}
-.fn-stage-num{font-family:var(--serif);font-size:18px;font-weight:600;fill:var(--ink);transition:fill .2s}
-.fn-stage-pct-bg{fill:var(--bg);stroke:var(--accent);stroke-width:1}
-.fn-stage-pct{font-family:var(--mono);font-size:11px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-.fn-stage-pct.subtle{fill:var(--ink-2)}
-.fn-stage-label{font-family:var(--sans);font-size:11px;font-weight:500;fill:var(--ink-2);text-anchor:middle;letter-spacing:.02em}
-.fn-stage-active .fn-stage-num{fill:var(--accent)}
-.fn-stage-active .fn-stage-label{fill:var(--accent)}
-.fn-tier-label{font-family:var(--mono);font-size:9px;font-weight:600;text-anchor:middle;letter-spacing:.05em;text-transform:uppercase}
-.fn-tier-label.va{fill:var(--va)}
-.fn-tier-label.ve{fill:var(--ve)}
-.fn-tier-label.nva{fill:var(--nva)}
-.fn-placeholder-rect{fill:none;stroke:var(--vision);stroke-width:1.5;stroke-dasharray:5,3}
-.fn-placeholder-label{font-family:var(--mono);font-size:9px;fill:var(--vision);text-anchor:middle;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-.fn-conn-dash{fill:none;stroke:var(--vision);stroke-width:1;stroke-dasharray:3,3;opacity:.5}
-
-.fn-delta-band{font-family:var(--serif);font-size:11px;font-style:italic;fill:var(--muted);text-anchor:middle;letter-spacing:.005em}
 
 .fn-contractor-note{margin-top:24px;padding:16px 20px;background:var(--card-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0;font-size:13px;color:var(--ink-2);line-height:1.6}
 .fn-contractor-note strong{color:var(--ink);font-weight:500}
 .fn-contractor-note em{font-style:italic;color:var(--muted);font-family:var(--serif);font-size:14px}
 
-/* ─── DRILL ─── */
 .drill{margin-top:22px;max-height:0;overflow:hidden;opacity:0;transition:max-height .42s cubic-bezier(.22,1,.36,1),opacity .28s,margin-top .35s}
 .drill.open{max-height:3200px;opacity:1;margin-top:28px}
 .drill-inner{background:var(--card-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:0 4px 4px 0;padding:32px 36px}
@@ -122,7 +84,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .drill-close{background:transparent;border:1px solid var(--rule);color:var(--muted);font-family:var(--mono);font-size:10px;padding:6px 12px;border-radius:4px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:all .15s;flex-shrink:0}
 .drill-close:hover{color:var(--ink);border-color:var(--ink-2)}
 
-/* Capacity drill */
 .cap-2col{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
 .cap-lvtable{background:var(--card);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
 .cap-lvtable-h{padding:14px 18px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:500;background:var(--card-2)}
@@ -152,20 +113,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .cap-policy{margin-top:24px;background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:16px 20px;font-size:12.5px;color:var(--ink-2);line-height:1.65;border-left:2px solid var(--faint)}
 .cap-policy strong{color:var(--ink);font-weight:500}
 
-/* Util drill */
-.util-stack{height:46px;border-radius:2px;overflow:hidden;display:flex;background:var(--rule-soft);border:1px solid var(--rule)}
-.util-stack .sg{height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#0F1014;transition:width .6s cubic-bezier(.22,1,.36,1);white-space:nowrap;letter-spacing:.02em}
-.util-stack .sg.planned{background:var(--va)}
-.util-stack .sg.reactive{background:#D9A656}
-.util-stack .sg.blocked{background:var(--ink-2);color:var(--bg)}
-.util-stack-leg{margin-top:14px;display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
-.util-stack-leg-i{display:flex;align-items:center;gap:8px}
-.util-stack-leg-i .sw{width:11px;height:11px;border-radius:2px;display:inline-block}
-.util-stack-leg-i .v{font-family:var(--mono);color:var(--ink);font-weight:500;font-size:11.5px}
-.util-explain{margin-top:24px;background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:16px 20px;font-size:12.5px;color:var(--ink-2);line-height:1.7;border-left:2px solid var(--ve);font-family:var(--serif);font-style:italic}
-.util-explain strong{color:var(--ink);font-weight:600;font-style:normal;font-family:var(--sans)}
+.util-notclass{background:var(--card);border:1px dashed var(--rule);border-radius:3px;padding:28px 24px;text-align:center;font-family:var(--serif);font-style:italic;color:var(--ink-2);font-size:13.5px;line-height:1.7}
+.util-notclass strong{color:var(--ink);font-style:normal;font-family:var(--sans);font-weight:600}
 
-/* Value drill */
 .val-top{margin-bottom:28px}
 .val-stack{height:46px;border-radius:2px;overflow:hidden;display:flex;background:var(--rule-soft);border:1px solid var(--rule)}
 .val-stack .sg{height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#0F1014;transition:width .6s cubic-bezier(.22,1,.36,1);white-space:nowrap}
@@ -193,8 +143,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .val-proj-stats{font-family:var(--mono);text-align:right;font-size:11.5px;color:var(--ink-2)}
 .val-proj-stats .pct{color:var(--accent);font-weight:600;font-size:12.5px}
 .val-empty{text-align:center;color:var(--muted);font-style:italic;padding:36px;font-size:13px;background:var(--card);border-radius:3px;font-family:var(--serif)}
+.val-gap{margin-top:14px;padding:12px 16px;background:rgba(199,139,69,.08);border:1px solid rgba(199,139,69,.25);border-radius:3px;font-size:12px;color:var(--ink-2);line-height:1.6}
+.val-gap strong{color:var(--ve)}
 
-/* Strategy / Vision drill */
 .strat-2col{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}
 .strat-vision{background:var(--card);border:1px solid var(--rule);border-left:2px solid var(--vision);border-radius:0 3px 3px 0;padding:22px 24px}
 .strat-vision-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;flex-wrap:wrap;gap:10px}
@@ -223,7 +174,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .strat-bucket-proj .ph{font-family:var(--mono);font-size:11px}
 .strat-bucket-proj .ml{display:inline-block;font-family:var(--mono);font-size:8.5px;background:rgba(155,125,189,.18);color:var(--seeding);padding:1px 5px;border-radius:2px;margin-left:6px;letter-spacing:.06em;font-weight:600;text-transform:uppercase}
 
-/* ═══ HEATMAPS ═══ */
 .eff-grid{display:grid;grid-template-columns:1fr;gap:24px}
 .eff-card{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:28px 32px;overflow-x:auto;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
 .eff-card-h{margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
@@ -260,7 +210,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .ep-table th:first-child{min-width:140px}
 .ep-table .ent-tag{display:inline-block;font-family:var(--mono);font-size:8px;color:var(--muted);background:var(--card-2);padding:2px 5px;border-radius:2px;margin-left:6px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;vertical-align:middle}
 
-/* ═══ AUTH ═══ */
 .auth{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:32px 36px;box-shadow:var(--shadow)}
 .auth-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px}
 .auth-block{padding-left:18px;border-left:2px solid var(--rule)}
@@ -278,7 +227,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .auth-anom-i .st{font-size:11.5px;color:var(--muted);font-style:italic;margin-left:8px;font-family:var(--serif)}
 .auth-actionline{font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px;line-height:1.6}
 
-/* ═══ PROJECTS VIEW ═══ */
 .overview-view{display:block}
 .overview-view.hidden{display:none}
 .projects-view,.drill-view{display:none}
@@ -332,7 +280,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .pv-chip:hover{border-color:var(--accent-soft);background:var(--card)}
 .pv-chip .ent{font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 
-/* ═══ DRILL-DOWN VIEW (DM) ═══ */
 .dm-sec{margin-bottom:36px}
 .dm-sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--rule);flex-wrap:wrap;gap:14px}
 .dm-sec-l{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;font-weight:500;margin-bottom:4px}
@@ -350,7 +297,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .dm-table td:first-child{color:var(--ink);font-weight:500}
 .dm-table .num{font-family:var(--mono);text-align:right;font-size:11.5px;letter-spacing:.02em}
 .dm-table .lop-row{background:rgba(199,96,96,.05)}
-.dm-table .anom-row td{color:var(--nva)}
+.dm-table .flag-row td{color:var(--nva)}
+.dm-table .watch-row td{color:var(--ve)}
 .dm-table tr:last-child td{border-bottom:none}
 .dm-tier-mini{height:6px;border-radius:1px;overflow:hidden;display:flex;background:var(--rule-soft);width:110px}
 .dm-tier-mini .sg{height:100%}
@@ -358,8 +306,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14p
 .dm-tier-pcts{display:flex;gap:8px;font-family:var(--mono);font-size:10px;color:var(--ink-2);margin-top:3px}
 .dm-tier-pcts .va{color:var(--va)}.dm-tier-pcts .ve{color:var(--ve)}.dm-tier-pcts .nva{color:var(--nva)}
 .dm-lop-tag{display:inline-block;font-family:var(--mono);font-size:8px;background:rgba(199,96,96,.2);color:var(--nva);padding:1px 5px;border-radius:2px;margin-left:6px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;vertical-align:middle}
+.dm-band-tag{display:inline-block;font-family:var(--mono);font-size:8px;padding:1px 5px;border-radius:2px;margin-left:6px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;vertical-align:middle}
+.dm-band-tag.flag{background:rgba(199,96,96,.2);color:var(--nva)}
+.dm-band-tag.watch{background:rgba(198,139,69,.2);color:var(--ve)}
 
-/* RESPONSIVE */
 @media (max-width:920px){
   .cover-grid{grid-template-columns:1fr;gap:32px}
   .cap-2col,.strat-2col,.pv-overview-grid{grid-template-columns:1fr}
@@ -375,7 +325,6 @@ footer .fl{line-height:1.6;text-transform:uppercase}
 footer .fr{display:flex;gap:20px}
 footer .fstat .n{color:var(--ink)}
 
-/* ═══ Trapezoid funnel (v9 final) ═══ */
 .fn-svg-trap{width:100%;min-width:920px;height:auto;display:block}
 .fn-trap-stage{transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .fn-trap-stage.clickable{cursor:pointer}
@@ -401,7 +350,6 @@ footer .fstat .n{color:var(--ink)}
 .fn-vision-callout-body{font-family:var(--serif);font-style:italic;color:var(--ink-2)}
 @media (max-width:920px){.fn-callouts{grid-template-columns:1fr}}
 
-/* ═══ Cover · 4-stat grid (v9 final) ═══ */
 .cover-title{font-family:var(--serif);font-size:56px;font-weight:600;color:var(--accent);letter-spacing:-.025em;line-height:1;margin-top:8px;margin-bottom:36px}
 .cover-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .cover-stat{display:flex;flex-direction:column;gap:8px;padding-right:8px}
@@ -448,7 +396,7 @@ footer .fstat .n{color:var(--ink)}
       <div class="sec-headl">
         <div class="sec-eyebrow">Capacity → Utilisation → Value → Alignment</div>
         <div class="sec-title">Where the month went</div>
-        <div class="sec-sub">Synexa Full-Time pool — 12 people. The flow narrows from standard pool down to vision-aligned work. Click any stage to drill in.</div>
+        <div class="sec-sub">Synexa Full-Time pool — 11 people. The flow narrows from standard pool down to vision-aligned work. Click any stage to drill in.</div>
       </div>
     </div>
     <div class="fn-mode-row">
@@ -462,8 +410,8 @@ footer .fstat .n{color:var(--ink)}
       <div class="fn-svg-wrap"></div>
       <div class="fn-callouts">
         <div class="fn-vision-callout">
-          <div class="fn-vision-callout-h">Vision Alignment · not run this cycle</div>
-          <div class="fn-vision-callout-body">No pre-set targets existed for this cycle — sprint planning did not run. Discussed directly with management outside this report.</div>
+          <div class="fn-vision-callout-h">Vision aligned</div>
+          <div class="fn-vision-callout-body">Share of VA hours landing on projects flagged as vision-priority at the start of each cycle. Pending Sprint Planning Stage 2 — no dated pre-cycle targets exist yet for August.</div>
         </div>
         <div class="fn-contractor-note" id="fnContractorNote"></div>
       </div>
@@ -476,7 +424,7 @@ footer .fstat .n{color:var(--ink)}
       <div class="sec-headl">
         <div class="sec-eyebrow">Reference grids</div>
         <div class="sec-title">Effort distribution</div>
-        <div class="sec-sub">Each heatmap toggles between its default view and an org-wide view. Hover any cell for raw hours and the alternate percentage.</div>
+        <div class="sec-sub">Each heatmap toggles between its default view and an org-wide view. Hover any cell for raw hours and the alternate percentage. Daily Standup / Status Call hours (155.25h) are excluded — they span all projects and can't be honestly attributed to one column.</div>
       </div>
     </div>
     <div class="eff-grid">
@@ -528,7 +476,6 @@ footer .fstat .n{color:var(--ink)}
 </div>
 </div>
 
-<!-- ═══ PROJECTS VIEW ═══ -->
 <div class="projects-view" id="projectsView">
 <div class="page">
   <section class="sec">
@@ -552,7 +499,6 @@ footer .fstat .n{color:var(--ink)}
 </div>
 </div>
 
-<!-- ═══ DRILL-DOWN VIEW (DM) ═══ -->
 <div class="drill-view" id="drillView">
 <div class="page">
   <section class="sec">
@@ -604,7 +550,7 @@ footer .fstat .n{color:var(--ink)}
   </div>
 </footer>
 
-<script id="dash-data" type="application/json">{"cycle": "July 2026", "working_days": 21, "total_hours": 2374.25, "total_tasks": 1034, "active_streams": 6, "headcount": {"Synexa": 12, "VILS": 10, "CCC": 5}, "entity_hours": {"Synexa": 1834.0, "VILS": 461.25, "CCC": 34.0, "\u2014": 45.0}, "synexa_ft_logged": 1734.0, "synexa_ft_available": 1768.0, "synexa_ft_util_pct": 98.1, "waterfall": {"standard_pool": 1848, "bars": [{"id": 1, "label": "Standard Hours", "sub": "11 FT \u00d7 21d \u00d7 8h", "value": 1848, "pct_overall": 100.0, "pct_waterfall": 100.0, "drill": "capacity"}, {"id": 2, "label": "After Planned Leave", "sub": "\u22127.5d planned (CL)", "value": 1788.0, "pct_overall": 96.8, "pct_waterfall": 96.8, "drill": "capacity"}, {"id": 3, "label": "Available Hours", "sub": "\u22122.5d unplanned (SL)", "value": 1768.0, "pct_overall": 95.7, "pct_waterfall": 98.9, "drill": "capacity"}, {"id": 4, "label": "Utilised", "sub": "Logged hours within Available", "value": 1734.0, "pct_overall": 93.8, "pct_waterfall": 98.1, "drill": "utilisation"}, {"id": 5, "label": "VA \u00b7 VE \u00b7 NVA", "sub": "Value composition of Utilised hours", "value": 1734.0, "pct_overall": 93.8, "pct_waterfall": 100.0, "drill": "value", "segments": [{"tier": "VA", "hours": 1445.75, "pct_of_bar": 83.4}, {"tier": "VE", "hours": 288.25, "pct_of_bar": 16.6}, {"tier": "NVA", "hours": 0, "pct_of_bar": 0.0}]}, {"id": 6, "label": "Vision Aligned", "sub": "Not run this cycle \u2014 see cover notes", "value": null, "pct_overall": null, "pct_waterfall": null, "drill": "strategy", "placeholder": true, "va_pool": 1445.75}], "kt_flip_hrs": 18.75}, "drills": {"capacity": {"headcount": {"synexa_ft": 11, "synexa_pt": 1, "vils": 10, "ccc": 5}, "standard_pool_hrs": 1848, "planned_total_days": 7.5, "planned_total_hrs": 60.0, "unplanned_total_days": 2.5, "unplanned_total_hrs": 20.0, "available_hrs": 1768.0, "leave_takers": 5, "leave_detail": [{"name": "Rahul B", "role": "UI/UX Designer", "planned_days": 2.0, "unplanned_days": 1.0, "leave_type": "2x CL, 1x SL", "lop_applied": false, "total_days": 3.0}, {"name": "Vikas", "role": "Operations Manager", "planned_days": 1.0, "unplanned_days": 0.5, "leave_type": "1x CL, 0.5x SL", "lop_applied": false, "total_days": 1.5}, {"name": "Nikhil", "role": "Business Analyst", "planned_days": 1.0, "unplanned_days": 0, "leave_type": "1x CL", "lop_applied": false, "total_days": 1.0}, {"name": "Kartheek", "role": "Technical Support Specialist", "planned_days": 1.5, "unplanned_days": 1.0, "leave_type": "1.5x CL, 1x SL", "lop_applied": false, "total_days": 2.5}, {"name": "Ram Charan", "role": "QA Lead", "planned_days": 2.0, "unplanned_days": 0, "leave_type": "2x CL", "lop_applied": false, "total_days": 2.0}], "lop_people": [], "lop_days_total": 0, "anomalies": [{"severity": "attention", "name": "Jay", "role": "Associate Director \u2013 Sales", "utilisation_pct": 5.4, "detail": "5.4% utilisation", "status": ""}]}, "utilisation": {"planned_hrs": 1993.0, "planned_pct": 83.9, "reactive_hrs": 377.5, "reactive_pct": 15.9, "blocked_hrs": 1.0, "blocked_pct": 0.0, "recurring_hrs": 0, "top_reactive": [{"name": "Vatsav", "role": "Product Manager", "reactive_hrs": 85.0, "reactive_pct_of_self": 45.9, "total_hrs": 185.0}, {"name": "Bhanu", "role": "Developer", "reactive_hrs": 74.25, "reactive_pct_of_self": 36.5, "total_hrs": 203.25}, {"name": "Srikar", "role": "Backend Developer", "reactive_hrs": 65.5, "reactive_pct_of_self": 33.7, "total_hrs": 194.25}, {"name": "Ram Charan", "role": "QA Lead", "reactive_hrs": 38.5, "reactive_pct_of_self": 25.6, "total_hrs": 150.5}, {"name": "Kartheek", "role": "Technical Support Specialist", "reactive_hrs": 35.5, "reactive_pct_of_self": 23.1, "total_hrs": 153.5}, {"name": "Nikhil", "role": "Business Analyst", "reactive_hrs": 21.25, "reactive_pct_of_self": 12.4, "total_hrs": 171.75}, {"name": "Vikas", "role": "Operations Manager", "reactive_hrs": 17.75, "reactive_pct_of_self": 11.1, "total_hrs": 159.75}, {"name": "Srivaani", "role": "Business Analyst", "reactive_hrs": 14.5, "reactive_pct_of_self": 8.7, "total_hrs": 166.5}]}, "value": {"VA": {"total_hrs": 1947.0, "projects": [{"project": "Nxtagent Product", "raw_name": "Nxtagent Product", "hours": 1215.0, "pct_of_tier": 62.4}, {"project": "Client Bespoke Projects", "raw_name": "Client Bespoke Projects", "hours": 463.75, "pct_of_tier": 23.8}, {"project": "Internal Tools", "raw_name": "Internal Tools", "hours": 91.5, "pct_of_tier": 4.7}, {"project": "EliteHR", "raw_name": "HR Product", "hours": 66.0, "pct_of_tier": 3.4}, {"project": "Learning & R&D", "raw_name": "Learning & R&D", "hours": 46.0, "pct_of_tier": 2.4}, {"project": "Sales & BD", "raw_name": "Sales & Business Development", "hours": 45.0, "pct_of_tier": 2.3}, {"project": "Internal Operations", "raw_name": "Internal Operations", "hours": 19.75, "pct_of_tier": 1.0}]}, "VE": {"total_hrs": 414.75, "projects": [{"project": "Internal Operations", "raw_name": "Internal Operations", "hours": 315.0, "pct_of_tier": 75.9}, {"project": "Nxtagent Product", "raw_name": "Nxtagent Product", "hours": 71.25, "pct_of_tier": 17.2}, {"project": "Client Bespoke Projects", "raw_name": "Client Bespoke Projects", "hours": 13.25, "pct_of_tier": 3.2}, {"project": "EliteHR", "raw_name": "HR Product", "hours": 9.25, "pct_of_tier": 2.2}, {"project": "Internal Tools", "raw_name": "Internal Tools", "hours": 6.0, "pct_of_tier": 1.4}]}, "NVA": {"total_hrs": 12.5, "projects": [{"project": "Internal Operations", "raw_name": "Internal Operations", "hours": 12.5, "pct_of_tier": 100.0}]}, "kt_flip_hrs": 18.75}, "strategy": {"vision": {"status": "not_run", "cycle_target": "July 2026", "stages": [{"state": "skipped", "label": "Targets locked", "desc": "Sprint planning Stage 2 did not run this cycle"}, {"state": "skipped", "label": "Sprint planning runs", "desc": "DM capacity absorbed by reactive/client work this cycle"}, {"state": "pending", "label": "Bar 6 populates", "desc": "Earliest next opportunity: August 2026"}]}, "buckets": [{"name": "Core", "total_hrs": 1763.25, "pct_of_org": 74.3, "headcount": 23, "projects": [{"name": "Nxtagent Product", "raw_name": "Nxtagent Product", "hrs": 1286.25, "headcount": 15, "management_led": false, "pct_of_bucket": 72.9}, {"name": "Client Bespoke Projects", "raw_name": "Client Bespoke Projects", "hrs": 477.0, "headcount": 17, "management_led": false, "pct_of_bucket": 27.1}]}, {"name": "Operational", "total_hrs": 535.75, "pct_of_org": 22.6, "headcount": 18, "projects": [{"name": "Internal Operations", "raw_name": "Internal Operations", "hrs": 347.25, "headcount": 15, "management_led": false, "pct_of_bucket": 64.8}, {"name": "Internal Tools", "raw_name": "Internal Tools", "hrs": 97.5, "headcount": 6, "management_led": false, "pct_of_bucket": 18.2}, {"name": "Learning & R&D", "raw_name": "Learning & R&D", "hrs": 46.0, "headcount": 3, "management_led": false, "pct_of_bucket": 8.6}, {"name": "Sales & BD", "raw_name": "Sales & Business Development", "hrs": 45.0, "headcount": 3, "management_led": false, "pct_of_bucket": 8.4}]}, {"name": "Seeding", "total_hrs": 75.25, "pct_of_org": 3.2, "headcount": 4, "projects": [{"name": "EliteHR", "raw_name": "HR Product", "hrs": 75.25, "headcount": 4, "management_led": true, "pct_of_bucket": 100.0}]}]}}, "domain_project_heatmap": {"domains": ["Development", "TechOps", "Design", "Coordination", "QA", "Planning", "Delivery", "Administration", "Sales"], "projects": ["Nxtagent Product", "Client Bespoke Projects", "Internal Operations", "Internal Tools", "HR Product", "Learning & R&D", "Sales & Business Development"], "project_display": {"Nxtagent Product": "Nxtagent Product", "Client Bespoke Projects": "Client Bespoke Projects", "Internal Operations": "Internal Operations", "Internal Tools": "Internal Tools", "HR Product": "EliteHR", "Learning & R&D": "Learning & R&D", "Sales & Business Development": "Sales & BD"}, "project_totals": {"Nxtagent Product": 1286.25, "Client Bespoke Projects": 477.0, "Internal Operations": 347.25, "Internal Tools": 97.5, "HR Product": 75.25, "Learning & R&D": 46.0, "Sales & Business Development": 45.0}, "domain_totals": {"Design": 327.25, "Delivery": 170.0, "Coordination": 299.5, "Administration": 168.5, "Planning": 173.0, "QA": 298.5, "Development": 512.75, "TechOps": 415.75, "Sales": 9.0}, "cells_hrs": {"Design|Nxtagent Product": 297.25, "Delivery|Nxtagent Product": 75.75, "Delivery|Sales & Business Development": 36.0, "Coordination|Internal Operations": 185.5, "Administration|Internal Operations": 144.75, "Planning|Nxtagent Product": 102.5, "Coordination|Nxtagent Product": 76.75, "Administration|Nxtagent Product": 20.0, "QA|Internal Operations": 0.5, "Administration|Internal Tools": 0.25, "Coordination|Client Bespoke Projects": 22.75, "QA|Client Bespoke Projects": 114.0, "Coordination|Internal Tools": 6.75, "QA|Nxtagent Product": 184.0, "Administration|HR Product": 1.5, "Coordination|HR Product": 7.75, "Planning|HR Product": 24.5, "Development|HR Product": 38.5, "TechOps|Internal Operations": 4.5, "TechOps|Nxtagent Product": 389.5, "Development|Client Bespoke Projects": 269.5, "Development|Nxtagent Product": 140.5, "Delivery|Client Bespoke Projects": 38.75, "Planning|Learning & R&D": 46.0, "Development|Internal Tools": 63.25, "Delivery|HR Product": 3.0, "Development|Internal Operations": 1.0, "Delivery|Internal Operations": 11.0, "Delivery|Internal Tools": 5.5, "TechOps|Internal Tools": 21.75, "Design|Client Bespoke Projects": 30.0, "Sales|Sales & Business Development": 9.0, "Administration|Client Bespoke Projects": 2.0}, "cells_pct": {"Design|Nxtagent Product": 23.1, "Delivery|Nxtagent Product": 5.9, "Delivery|Sales & Business Development": 80.0, "Coordination|Internal Operations": 53.4, "Administration|Internal Operations": 41.7, "Planning|Nxtagent Product": 8.0, "Coordination|Nxtagent Product": 6.0, "Administration|Nxtagent Product": 1.6, "QA|Internal Operations": 0.1, "Administration|Internal Tools": 0.3, "Coordination|Client Bespoke Projects": 4.8, "QA|Client Bespoke Projects": 23.9, "Coordination|Internal Tools": 6.9, "QA|Nxtagent Product": 14.3, "Administration|HR Product": 2.0, "Coordination|HR Product": 10.3, "Planning|HR Product": 32.6, "Development|HR Product": 51.2, "TechOps|Internal Operations": 1.3, "TechOps|Nxtagent Product": 30.3, "Development|Client Bespoke Projects": 56.5, "Development|Nxtagent Product": 10.9, "Delivery|Client Bespoke Projects": 8.1, "Planning|Learning & R&D": 100.0, "Development|Internal Tools": 64.9, "Delivery|HR Product": 4.0, "Development|Internal Operations": 0.3, "Delivery|Internal Operations": 3.2, "Delivery|Internal Tools": 5.6, "TechOps|Internal Tools": 22.3, "Design|Client Bespoke Projects": 6.3, "Sales|Sales & Business Development": 20.0, "Administration|Client Bespoke Projects": 0.4}, "grand_total": 2374.25, "management_led_projects": ["HR Product"]}, "project_employee_heatmap": {"projects": ["Nxtagent Product", "Client Bespoke Projects", "Internal Operations", "Internal Tools", "HR Product", "Learning & R&D", "Sales & Business Development"], "project_display": {"Nxtagent Product": "Nxtagent Product", "Client Bespoke Projects": "Client Bespoke Projects", "Internal Operations": "Internal Operations", "Internal Tools": "Internal Tools", "HR Product": "EliteHR", "Learning & R&D": "Learning & R&D", "Sales & Business Development": "Sales & BD"}, "employees": ["Bhanu", "Praneeth", "Srikar", "Rahul P", "Vatsav", "Nikhil", "Srivaani", "Vikas", "Rahul B", "Kartheek", "Ram Charan", "Kiran", "Manasa", "Chandra", "Karan", "Sridhar", "Harsha", "Teja", "Suhas", "Chandana", "Srinivasan IT Admin", "Naveen", "Jay", "Rayana", "Pavan", "Sudharshan", "Mini", "Shiva"], "project_totals": {"Nxtagent Product": 1286.25, "Client Bespoke Projects": 477.0, "Internal Operations": 347.25, "Internal Tools": 97.5, "HR Product": 75.25, "Learning & R&D": 46.0, "Sales & Business Development": 45.0}, "emp_totals": {"Vatsav": 185.0, "Srivaani": 166.5, "Nikhil": 171.75, "Rahul B": 154.75, "Rahul P": 191.0, "Srikar": 194.25, "Bhanu": 203.25, "Ram Charan": 150.5, "Kiran": 100.0, "Kartheek": 153.5, "Praneeth": 198.0, "Vikas": 159.75, "Rayana": 5.5, "Naveen": 9.0, "Mini": 2.0, "Chandra": 45.0, "Srinivasan IT Admin": 12.5, "Pavan": 5.0, "Jay": 9.0, "Karan": 40.0, "Sridhar": 35.0, "Sudharshan": 3.0, "Shiva": 2.0, "Harsha": 30.0, "Suhas": 22.0, "Chandana": 22.0, "Teja": 23.0, "Manasa": 81.0}, "emp_entity": {"Bhanu": "VILS", "Praneeth": "Synexa", "Srikar": "Synexa", "Rahul P": "Synexa", "Vatsav": "Synexa", "Nikhil": "Synexa", "Srivaani": "Synexa", "Vikas": "Synexa", "Rahul B": "Synexa", "Kartheek": "Synexa", "Ram Charan": "Synexa", "Kiran": "Synexa", "Manasa": "VILS", "Chandra": "\u2014", "Karan": "VILS", "Sridhar": "VILS", "Harsha": "VILS", "Teja": "VILS", "Suhas": "VILS", "Chandana": "VILS", "Srinivasan IT Admin": "CCC", "Naveen": "CCC", "Jay": "Synexa", "Rayana": "CCC", "Pavan": "CCC", "Sudharshan": "VILS", "Mini": "CCC", "Shiva": "VILS"}, "cells_hrs": {"Nxtagent Product|Vatsav": 155.0, "Sales & Business Development|Vatsav": 30.0, "Internal Operations|Srivaani": 73.75, "Nxtagent Product|Srivaani": 85.25, "Internal Tools|Srivaani": 1.0, "Client Bespoke Projects|Srivaani": 5.0, "HR Product|Srivaani": 1.5, "Internal Operations|Nikhil": 17.0, "Nxtagent Product|Nikhil": 84.0, "Internal Tools|Nikhil": 1.25, "HR Product|Nikhil": 65.5, "Client Bespoke Projects|Nikhil": 4.0, "Nxtagent Product|Rahul B": 133.0, "Internal Operations|Rahul B": 18.25, "Client Bespoke Projects|Rahul B": 3.5, "Internal Operations|Rahul P": 42.5, "Client Bespoke Projects|Rahul P": 43.25, "Nxtagent Product|Rahul P": 73.0, "Learning & R&D|Rahul P": 31.75, "Internal Tools|Rahul P": 0.5, "Client Bespoke Projects|Srikar": 75.5, "HR Product|Srikar": 3.0, "Internal Operations|Srikar": 24.75, "Nxtagent Product|Srikar": 91.0, "Internal Operations|Bhanu": 27.25, "Internal Tools|Bhanu": 84.0, "Nxtagent Product|Bhanu": 80.5, "HR Product|Bhanu": 5.25, "Client Bespoke Projects|Bhanu": 6.25, "Internal Operations|Ram Charan": 14.25, "Client Bespoke Projects|Ram Charan": 42.75, "Nxtagent Product|Ram Charan": 83.75, "Learning & R&D|Ram Charan": 9.75, "Internal Operations|Kiran": 25.0, "Nxtagent Product|Kiran": 75.0, "Internal Operations|Kartheek": 27.25, "Nxtagent Product|Kartheek": 122.0, "Internal Tools|Kartheek": 4.25, "Nxtagent Product|Praneeth": 125.0, "Client Bespoke Projects|Praneeth": 67.0, "Sales & Business Development|Praneeth": 6.0, "Nxtagent Product|Vikas": 149.75, "Internal Tools|Vikas": 6.5, "Internal Operations|Vikas": 3.5, "Nxtagent Product|Rayana": 5.5, "Nxtagent Product|Naveen": 9.0, "Internal Operations|Mini": 2.0, "Internal Operations|Chandra": 45.0, "Internal Operations|Srinivasan IT Admin": 12.5, "Internal Operations|Pavan": 5.0, "Sales & Business Development|Jay": 9.0, "Client Bespoke Projects|Karan": 40.0, "Client Bespoke Projects|Sridhar": 35.0, "Client Bespoke Projects|Sudharshan": 3.0, "Client Bespoke Projects|Shiva": 2.0, "Client Bespoke Projects|Harsha": 30.0, "Client Bespoke Projects|Suhas": 22.0, "Client Bespoke Projects|Chandana": 22.0, "Client Bespoke Projects|Teja": 23.0, "Internal Operations|Manasa": 9.25, "Client Bespoke Projects|Manasa": 52.75, "Nxtagent Product|Manasa": 14.5, "Learning & R&D|Manasa": 4.5}, "cells_pct": {"Nxtagent Product|Vatsav": 83.8, "Sales & Business Development|Vatsav": 16.2, "Internal Operations|Srivaani": 44.3, "Nxtagent Product|Srivaani": 51.2, "Internal Tools|Srivaani": 0.6, "Client Bespoke Projects|Srivaani": 3.0, "HR Product|Srivaani": 0.9, "Internal Operations|Nikhil": 9.9, "Nxtagent Product|Nikhil": 48.9, "Internal Tools|Nikhil": 0.7, "HR Product|Nikhil": 38.1, "Client Bespoke Projects|Nikhil": 2.3, "Nxtagent Product|Rahul B": 85.9, "Internal Operations|Rahul B": 11.8, "Client Bespoke Projects|Rahul B": 2.3, "Internal Operations|Rahul P": 22.3, "Client Bespoke Projects|Rahul P": 22.6, "Nxtagent Product|Rahul P": 38.2, "Learning & R&D|Rahul P": 16.6, "Internal Tools|Rahul P": 0.3, "Client Bespoke Projects|Srikar": 38.9, "HR Product|Srikar": 1.5, "Internal Operations|Srikar": 12.7, "Nxtagent Product|Srikar": 46.8, "Internal Operations|Bhanu": 13.4, "Internal Tools|Bhanu": 41.3, "Nxtagent Product|Bhanu": 39.6, "HR Product|Bhanu": 2.6, "Client Bespoke Projects|Bhanu": 3.1, "Internal Operations|Ram Charan": 9.5, "Client Bespoke Projects|Ram Charan": 28.4, "Nxtagent Product|Ram Charan": 55.6, "Learning & R&D|Ram Charan": 6.5, "Internal Operations|Kiran": 25.0, "Nxtagent Product|Kiran": 75.0, "Internal Operations|Kartheek": 17.8, "Nxtagent Product|Kartheek": 79.5, "Internal Tools|Kartheek": 2.8, "Nxtagent Product|Praneeth": 63.1, "Client Bespoke Projects|Praneeth": 33.8, "Sales & Business Development|Praneeth": 3.0, "Nxtagent Product|Vikas": 93.7, "Internal Tools|Vikas": 4.1, "Internal Operations|Vikas": 2.2, "Nxtagent Product|Rayana": 100.0, "Nxtagent Product|Naveen": 100.0, "Internal Operations|Mini": 100.0, "Internal Operations|Chandra": 100.0, "Internal Operations|Srinivasan IT Admin": 100.0, "Internal Operations|Pavan": 100.0, "Sales & Business Development|Jay": 100.0, "Client Bespoke Projects|Karan": 100.0, "Client Bespoke Projects|Sridhar": 100.0, "Client Bespoke Projects|Sudharshan": 100.0, "Client Bespoke Projects|Shiva": 100.0, "Client Bespoke Projects|Harsha": 100.0, "Client Bespoke Projects|Suhas": 100.0, "Client Bespoke Projects|Chandana": 100.0, "Client Bespoke Projects|Teja": 100.0, "Internal Operations|Manasa": 11.4, "Client Bespoke Projects|Manasa": 65.1, "Nxtagent Product|Manasa": 17.9, "Learning & R&D|Manasa": 5.6}, "grand_total": 2374.25, "management_led_projects": ["HR Product"]}, "auth_summary": {"synexa_ft": {"headcount": 11, "logged_hrs": 1734.0, "available_hrs": 1768.0, "utilisation_pct": 98.1, "leave_total_days": 10.0, "planned_days": 7.5, "unplanned_days": 2.5, "lop_people": [], "lop_days": 0}, "synexa_pt": {"headcount": 1, "names": ["Kiran"], "hours": 100.0}, "vils": {"headcount": 10, "hours": 461.25}, "ccc": {"headcount": 5, "hours": 34.0}, "anomalies": [{"severity": "attention", "name": "Jay", "role": "Associate Director \u2013 Sales", "utilisation_pct": 5.4, "detail": "5.4% utilisation", "status": ""}]}, "project_meta": {"Nxtagent Product": {"display": "Nxtagent Product", "bucket": "Core", "management_led": false}, "Client Bespoke Projects": {"display": "Client Bespoke Projects", "bucket": "Core", "management_led": false}, "Internal Operations": {"display": "Internal Operations", "bucket": "Operational", "management_led": false}, "Internal Tools": {"display": "Internal Tools", "bucket": "Operational", "management_led": false}, "HR Product": {"display": "EliteHR", "bucket": "Seeding", "management_led": true}, "Learning & R&D": {"display": "Learning & R&D", "bucket": "Operational", "management_led": false}, "Sales & Business Development": {"display": "Sales & BD", "bucket": "Operational", "management_led": false}}, "employee_meta": {"Rahul B": {"role": "UI/UX Designer", "entity": "Synexa", "type": "Full Time", "leaves": 3.0, "lvtype": "2x CL, 1x SL", "lop_applied": false, "logged": 154.75, "util_pct": 107.5}, "Jay": {"role": "Associate Director \u2013 Sales", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 9.0, "util_pct": 5.4}, "Praneeth": {"role": "Delivery Manager", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 198.0, "util_pct": 117.9}, "Srikar": {"role": "Backend Developer", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 194.25, "util_pct": 115.6}, "Vatsav": {"role": "Product Manager", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 185.0, "util_pct": 110.1}, "Vikas": {"role": "Operations Manager", "entity": "Synexa", "type": "Full Time", "leaves": 1.5, "lvtype": " 1x CL, 0.5x SL", "lop_applied": false, "logged": 159.75, "util_pct": 102.4}, "Rahul P": {"role": "Front end Developer", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 191.0, "util_pct": 113.7}, "Srivaani": {"role": "Business Analyst", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 166.5, "util_pct": 99.1}, "Nikhil": {"role": "Business Analyst", "entity": "Synexa", "type": "Full Time", "leaves": 1.0, "lvtype": "1x CL", "lop_applied": false, "logged": 171.75, "util_pct": 107.3}, "Kartheek": {"role": "Technical Support Specialist", "entity": "Synexa", "type": "Full Time", "leaves": 2.5, "lvtype": "1.5x CL, 1x SL", "lop_applied": false, "logged": 153.5, "util_pct": 103.7}, "Ram Charan": {"role": "QA Lead", "entity": "Synexa", "type": "Full Time", "leaves": 2.0, "lvtype": "2x CL", "lop_applied": false, "logged": 150.5, "util_pct": 99.0}, "Kiran": {"role": "Lead QA Engineer", "entity": "Synexa", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 100.0, "util_pct": 0}, "Manasa": {"role": "QA Engineer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 81.0, "util_pct": 0}, "Bhanu": {"role": "Developer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 203.25, "util_pct": 0}, "Harsha": {"role": "Developer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 30.0, "util_pct": 0}, "Sudharshan": {"role": "AI/ ML consultant", "entity": "VILS", "type": "Adhoc", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 3.0, "util_pct": 0}, "Shiva": {"role": "Architect / Infra", "entity": "VILS", "type": "Adhoc", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 2.0, "util_pct": 0}, "Pavan": {"role": "Operations", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 5.0, "util_pct": 0}, "Mini": {"role": "HR", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 2.0, "util_pct": 0}, "Rayana": {"role": "TechOps", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 5.5, "util_pct": 0}, "Naveen": {"role": "Content", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 9.0, "util_pct": 0}, "Srinivasan IT Admin": {"role": "IT Admin", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 12.5, "util_pct": 0}, "Chandana": {"role": "Intern Developer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 22.0, "util_pct": 0}, "Chandra": {"role": "Finance", "entity": "\u2014", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 45.0, "util_pct": 0}, "Karan": {"role": "ML Engineer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 40.0, "util_pct": 0}, "Sridhar": {"role": "ML Engineer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 35.0, "util_pct": 0}, "Suhas": {"role": "Intern Developer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 22.0, "util_pct": 0}, "Teja": {"role": "Intern Developer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 23.0, "util_pct": 0}}, "per_employee_tier_mix": {"Rahul B": {"VA": 126.75, "VE": 28.0, "NVA": 0}, "Jay": {"VA": 9, "VE": 0, "NVA": 0}, "Praneeth": {"VA": 198, "VE": 0, "NVA": 0}, "Srikar": {"VA": 173.25, "VE": 21.0, "NVA": 0}, "Vatsav": {"VA": 185, "VE": 0, "NVA": 0}, "Vikas": {"VA": 143.0, "VE": 16.75, "NVA": 0}, "Rahul P": {"VA": 140.5, "VE": 50.5, "NVA": 0}, "Srivaani": {"VA": 81.5, "VE": 85.0, "NVA": 0}, "Nikhil": {"VA": 143.0, "VE": 28.75, "NVA": 0}, "Kartheek": {"VA": 120.5, "VE": 33.0, "NVA": 0}, "Ram Charan": {"VA": 125.25, "VE": 25.25, "NVA": 0}, "Kiran": {"VA": 75, "VE": 25, "NVA": 0}, "Manasa": {"VA": 70.75, "VE": 10.25, "NVA": 0}, "Bhanu": {"VA": 164.0, "VE": 39.25, "NVA": 0}, "Harsha": {"VA": 30, "VE": 0, "NVA": 0}, "Sudharshan": {"VA": 3, "VE": 0, "NVA": 0}, "Shiva": {"VA": 2, "VE": 0, "NVA": 0}, "Pavan": {"VA": 0, "VE": 5, "NVA": 0}, "Mini": {"VA": 0, "VE": 2.0, "NVA": 0}, "Rayana": {"VA": 5.5, "VE": 0, "NVA": 0}, "Naveen": {"VA": 9, "VE": 0, "NVA": 0}, "Srinivasan IT Admin": {"VA": 0, "VE": 0, "NVA": 12.5}, "Chandana": {"VA": 22, "VE": 0, "NVA": 0}, "Chandra": {"VA": 0, "VE": 45, "NVA": 0}, "Karan": {"VA": 40, "VE": 0, "NVA": 0}, "Sridhar": {"VA": 35, "VE": 0, "NVA": 0}, "Suhas": {"VA": 22, "VE": 0, "NVA": 0}, "Teja": {"VA": 23, "VE": 0, "NVA": 0}}, "cover_notes": [{"severity": "attention", "name": "Jay", "role": "Associate Director \u2013 Sales", "utilisation_pct": 5.4, "detail": "5.4% utilisation", "status": ""}]}</script>
+<script id="dash-data" type="application/json">{"cycle": "August 2026", "working_days": 23, "total_hours": 2346.25, "total_tasks": 1003, "active_streams": 5, "headcount": {"Synexa": 12, "VILS": 6, "CCC": 5}, "entity_hours": {"Synexa": 1931.55, "VILS": 327.45, "CCC": 42.25, "\u2014": 45.0}, "synexa_ft_logged": 1823.55, "synexa_ft_available": 1984, "synexa_ft_util_pct": 91.91, "waterfall": {"standard_pool": 2024, "bars": [{"id": 1, "label": "Standard Hours", "sub": "11 FT \u00d7 23d \u00d7 8h", "value": 2024, "pct_overall": 100.0, "pct_waterfall": 100.0, "drill": "capacity"}, {"id": 2, "label": "After Planned Leave", "sub": "-2.0d planned (CL)", "value": 2008, "pct_overall": 99.2, "pct_waterfall": 99.2, "drill": "capacity"}, {"id": 3, "label": "Available Hours", "sub": "-3.0d unplanned (SL)", "value": 1984, "pct_overall": 98.0, "pct_waterfall": 98.8, "drill": "capacity"}, {"id": 4, "label": "Utilised", "sub": "Logged hours within Available", "value": 1823.55, "pct_overall": 90.1, "pct_waterfall": 91.9, "drill": "utilisation"}, {"id": 5, "label": "VA \u00b7 VE \u00b7 NVA", "sub": "Value composition of Utilised hours", "value": 1823.55, "pct_overall": 90.1, "pct_waterfall": 100.0, "drill": "value", "segments": [{"tier": "VA", "hours": 1569.35, "pct_of_bar": 86.1}, {"tier": "VE", "hours": 254.2, "pct_of_bar": 13.9}, {"tier": "NVA", "hours": 0, "pct_of_bar": 0.0}]}, {"id": 6, "label": "Vision Aligned", "sub": "Pending sprint planning \u00b7 Stage 2", "value": null, "pct_overall": null, "pct_waterfall": null, "drill": "strategy", "placeholder": true, "va_pool": 1569.35}], "kt_flip_hrs": null}, "drills": {"capacity": {"headcount": {"synexa_ft": 11, "synexa_pt": 1, "vils": 6, "ccc": 5}, "standard_pool_hrs": 2024, "planned_total_days": 2.0, "planned_total_hrs": 16.0, "unplanned_total_days": 3.0, "unplanned_total_hrs": 24.0, "available_hrs": 1984, "leave_takers": 3, "leave_detail": [{"name": "Nikhil", "role": "Business Analyst", "planned_days": 1.0, "unplanned_days": 1.0, "leave_type": "1x CL, 1x SL", "lop_applied": false, "total_days": 2.0}, {"name": "Rahul B", "role": "UI/UX Designer", "planned_days": 1.0, "unplanned_days": 1.0, "leave_type": "1x CL, 1x SL", "lop_applied": false, "total_days": 2.0}, {"name": "Rahul P", "role": "Front end Developer", "planned_days": 0.0, "unplanned_days": 1.0, "leave_type": "1x SL", "lop_applied": false, "total_days": 1.0}], "lop_people": [], "lop_days_total": 0.0, "anomalies": []}, "utilisation": {"not_classified": true, "note": "Planned vs. reactive vs. blocked classification was not run for August \u2014 this requires a per-row DM judgment call not captured in this cycle's scrub. Available on request for a future cycle."}, "value": {"VA": {"total_hrs": 1566.6, "projects": [{"project": "Nxtagent Product", "raw_name": "Nxtagent Product", "hours": 1420.1, "pct_of_tier": 90.6}, {"project": "Client Bespoke Projects", "raw_name": "Client Bespoke Projects", "hours": 98.0, "pct_of_tier": 6.3}, {"project": "Sales & BD", "raw_name": "Sales & Business Development", "hours": 34.0, "pct_of_tier": 2.2}, {"project": "Internal Operations", "raw_name": "Internal Operations", "hours": 6.25, "pct_of_tier": 0.4}, {"project": "Internal Tools", "raw_name": "Internal Tools", "hours": 4.75, "pct_of_tier": 0.3}, {"project": "EliteHR", "raw_name": "HR Product", "hours": 3.5, "pct_of_tier": 0.2}]}, "VE": {"total_hrs": 136.2, "projects": [{"project": "Internal Operations", "raw_name": "Internal Operations", "hours": 68.5, "pct_of_tier": 50.3}, {"project": "Nxtagent Product", "raw_name": "Nxtagent Product", "hours": 66.7, "pct_of_tier": 49.0}, {"project": "Internal Tools", "raw_name": "Internal Tools", "hours": 1.0, "pct_of_tier": 0.7}]}, "NVA": {"total_hrs": 0, "projects": []}}, "strategy": {"vision": {"status": "pending", "cycle_target": "Sprint Planning Stage 2", "stages": [{"state": "pending", "label": "Targets locked", "desc": "Per-project vision-priority list set in monthly planning"}, {"state": "pending", "label": "Sprint planning runs", "desc": "Fortnightly capacity allocated to vision-priority work"}, {"state": "pending", "label": "Bar 6 populates", "desc": "Cycle data backs the vision-aligned segment"}]}, "buckets": [{"name": "Core", "total_hrs": 1794.0, "pct_of_org": 86.1, "headcount": 0, "projects": [{"name": "Nxtagent Product", "raw_name": "Nxtagent Product", "hrs": 1691.0, "headcount": 14, "management_led": false, "pct_of_bucket": 94.3}, {"name": "Client Bespoke Projects", "raw_name": "Client Bespoke Projects", "hrs": 103.0, "headcount": 5, "management_led": false, "pct_of_bucket": 5.7}]}, {"name": "Seeding", "total_hrs": 3.5, "pct_of_org": 0.2, "headcount": 0, "projects": [{"name": "EliteHR", "raw_name": "HR Product", "hrs": 3.5, "headcount": 2, "management_led": true, "pct_of_bucket": 100.0}]}, {"name": "Operational", "total_hrs": 285.5, "pct_of_org": 13.7, "headcount": 0, "projects": [{"name": "Internal Operations", "raw_name": "Internal Operations", "hrs": 149.5, "headcount": 11, "management_led": false, "pct_of_bucket": 52.4}, {"name": "Internal Tools", "raw_name": "Internal Tools", "hrs": 102.0, "headcount": 2, "management_led": false, "pct_of_bucket": 35.7}, {"name": "Sales & BD", "raw_name": "Sales & Business Development", "hrs": 34.0, "headcount": 1, "management_led": false, "pct_of_bucket": 11.9}]}]}}, "domain_project_heatmap": {"domains": ["Development", "TechOps", "QA", "Planning", "Design", "Delivery", "Sales", "Coordination", "Administration"], "projects": ["Nxtagent Product", "Client Bespoke Projects", "Internal Operations", "Internal Tools", "Sales & Business Development", "HR Product"], "project_display": {"Nxtagent Product": "Nxtagent Product", "Client Bespoke Projects": "Client Bespoke Projects", "Internal Operations": "Internal Operations", "Internal Tools": "Internal Tools", "Sales & Business Development": "Sales & BD", "HR Product": "EliteHR"}, "project_totals": {"Nxtagent Product": 1691.0, "Client Bespoke Projects": 103.0, "Internal Operations": 149.5, "HR Product": 3.5, "Internal Tools": 102.0, "Sales & Business Development": 34.0}, "domain_totals": {"Design": 265.0, "Delivery": 202.15, "Planning": 213.0, "Administration": 146.5, "Coordination": 167.7, "TechOps": 383.95, "QA": 275.45, "Development": 394.75, "Sales": 34.5}, "grand_total": 2083.0, "cells_hrs": {"Design|Nxtagent Product": 265.0, "Delivery|Client Bespoke Projects": 20.0, "Planning|Client Bespoke Projects": 25.0, "Administration|Internal Operations": 129.0, "Planning|Nxtagent Product": 188.0, "Coordination|Nxtagent Product": 130.95, "Coordination|Internal Operations": 19.5, "Administration|Nxtagent Product": 17.5, "TechOps|Nxtagent Product": 369.45, "TechOps|HR Product": 3.0, "QA|Nxtagent Product": 257.95, "Development|Nxtagent Product": 280.0, "Development|Client Bespoke Projects": 34.75, "Coordination|Client Bespoke Projects": 8.25, "QA|Client Bespoke Projects": 15.0, "QA|HR Product": 0.5, "Coordination|Internal Tools": 9.0, "TechOps|Internal Tools": 10.5, "Delivery|Nxtagent Product": 181.65, "Sales|Sales & Business Development": 34.0, "Sales|Nxtagent Product": 0.5, "Delivery|Internal Tools": 0.5, "Development|Internal Tools": 80.0, "QA|Internal Tools": 2.0, "TechOps|Internal Operations": 1.0}, "cells_pct": {"Design|Nxtagent Product": 12.72, "Delivery|Client Bespoke Projects": 0.96, "Planning|Client Bespoke Projects": 1.2, "Administration|Internal Operations": 6.19, "Planning|Nxtagent Product": 9.03, "Coordination|Nxtagent Product": 6.29, "Coordination|Internal Operations": 0.94, "Administration|Nxtagent Product": 0.84, "TechOps|Nxtagent Product": 17.74, "TechOps|HR Product": 0.14, "QA|Nxtagent Product": 12.38, "Development|Nxtagent Product": 13.44, "Development|Client Bespoke Projects": 1.67, "Coordination|Client Bespoke Projects": 0.4, "QA|Client Bespoke Projects": 0.72, "QA|HR Product": 0.02, "Coordination|Internal Tools": 0.43, "TechOps|Internal Tools": 0.5, "Delivery|Nxtagent Product": 8.72, "Sales|Sales & Business Development": 1.63, "Sales|Nxtagent Product": 0.02, "Delivery|Internal Tools": 0.02, "Development|Internal Tools": 3.84, "QA|Internal Tools": 0.1, "TechOps|Internal Operations": 0.05}, "management_led_projects": ["HR Product"]}, "project_employee_heatmap": {"projects": ["Nxtagent Product", "Client Bespoke Projects", "Internal Operations", "Internal Tools", "Sales & Business Development", "HR Product"], "project_display": {"Nxtagent Product": "Nxtagent Product", "Client Bespoke Projects": "Client Bespoke Projects", "Internal Operations": "Internal Operations", "Internal Tools": "Internal Tools", "Sales & Business Development": "Sales & BD", "HR Product": "EliteHR"}, "employees": ["Kartheek", "Srikar", "Praneeth", "Vatsav", "Rahul P", "Vikas", "Bhanu", "Srivani", "Nikhil", "Rahul B", "Ram Charan", "Manasa", "Chandra", "Jay", "Srinivasan ITAdmin", "Pavan", "Naveen", "Rayana", "Mini"], "project_totals": {"Nxtagent Product": 1691.0, "Client Bespoke Projects": 103.0, "Internal Operations": 149.5, "HR Product": 3.5, "Internal Tools": 102.0, "Sales & Business Development": 34.0}, "emp_totals": {"Vatsav": 185.0, "Srivani": 170.0, "Nikhil": 169.0, "Rahul B": 166.75, "Rahul P": 183.25, "Srikar": 193.25, "Ram Charan": 161.95, "Kartheek": 197.75, "Praneeth": 186.0, "Jay": 34.0, "Vikas": 176.6, "Manasa": 152.7, "Bhanu": 174.75, "Chandra": 45.0, "Naveen": 9.0, "Mini": 2.25, "Srinivasan ITAdmin": 12.5, "Rayana": 8.5, "Pavan": 10.0}, "emp_entity": {"Vatsav": "Synexa", "Srivani": "Synexa", "Nikhil": "Synexa", "Rahul B": "Synexa", "Rahul P": "Synexa", "Srikar": "Synexa", "Ram Charan": "Synexa", "Kartheek": "Synexa", "Praneeth": "Synexa", "Jay": "Synexa", "Vikas": "Synexa", "Manasa": "VILS", "Bhanu": "VILS", "Chandra": "\u2014", "Naveen": "CCC", "Mini": "CCC", "Srinivasan ITAdmin": "CCC", "Rayana": "CCC", "Pavan": "CCC"}, "grand_total": 2083.0, "cells_hrs": {"Nxtagent Product|Vatsav": 140.0, "Client Bespoke Projects|Vatsav": 45.0, "Internal Operations|Srivani": 49.25, "Nxtagent Product|Srivani": 95.0, "Nxtagent Product|Nikhil": 155.25, "HR Product|Nikhil": 1.0, "Nxtagent Product|Rahul B": 146.5, "Nxtagent Product|Rahul P": 136.75, "Client Bespoke Projects|Rahul P": 14.75, "Internal Operations|Rahul P": 13.75, "Client Bespoke Projects|Srikar": 29.0, "Nxtagent Product|Srikar": 154.0, "Internal Operations|Srikar": 7.75, "HR Product|Srikar": 2.5, "Nxtagent Product|Ram Charan": 132.45, "Client Bespoke Projects|Ram Charan": 9.25, "Internal Operations|Ram Charan": 2.0, "Nxtagent Product|Kartheek": 164.25, "Internal Tools|Kartheek": 5.75, "Internal Operations|Kartheek": 2.0, "Nxtagent Product|Praneeth": 186.0, "Sales & Business Development|Jay": 34.0, "Nxtagent Product|Vikas": 176.6, "Nxtagent Product|Manasa": 131.7, "Client Bespoke Projects|Manasa": 5.0, "Internal Operations|Manasa": 1.5, "Internal Tools|Bhanu": 96.25, "Nxtagent Product|Bhanu": 55.0, "Internal Operations|Bhanu": 3.5, "Internal Operations|Chandra": 45.0, "Nxtagent Product|Naveen": 9.0, "Internal Operations|Mini": 2.25, "Internal Operations|Srinivasan ITAdmin": 12.5, "Nxtagent Product|Rayana": 8.5, "Internal Operations|Pavan": 10.0}, "cells_pct": {"Nxtagent Product|Vatsav": 6.72, "Client Bespoke Projects|Vatsav": 2.16, "Internal Operations|Srivani": 2.36, "Nxtagent Product|Srivani": 4.56, "Nxtagent Product|Nikhil": 7.45, "HR Product|Nikhil": 0.05, "Nxtagent Product|Rahul B": 7.03, "Nxtagent Product|Rahul P": 6.57, "Client Bespoke Projects|Rahul P": 0.71, "Internal Operations|Rahul P": 0.66, "Client Bespoke Projects|Srikar": 1.39, "Nxtagent Product|Srikar": 7.39, "Internal Operations|Srikar": 0.37, "HR Product|Srikar": 0.12, "Nxtagent Product|Ram Charan": 6.36, "Client Bespoke Projects|Ram Charan": 0.44, "Internal Operations|Ram Charan": 0.1, "Nxtagent Product|Kartheek": 7.89, "Internal Tools|Kartheek": 0.28, "Internal Operations|Kartheek": 0.1, "Nxtagent Product|Praneeth": 8.93, "Sales & Business Development|Jay": 1.63, "Nxtagent Product|Vikas": 8.48, "Nxtagent Product|Manasa": 6.32, "Client Bespoke Projects|Manasa": 0.24, "Internal Operations|Manasa": 0.07, "Internal Tools|Bhanu": 4.62, "Nxtagent Product|Bhanu": 2.64, "Internal Operations|Bhanu": 0.17, "Internal Operations|Chandra": 2.16, "Nxtagent Product|Naveen": 0.43, "Internal Operations|Mini": 0.11, "Internal Operations|Srinivasan ITAdmin": 0.6, "Nxtagent Product|Rayana": 0.41, "Internal Operations|Pavan": 0.48}, "management_led_projects": ["HR Product"]}, "auth_summary": {"synexa_ft": {"headcount": 11, "logged_hrs": 1823.55, "available_hrs": 1984, "utilisation_pct": 91.91, "leave_total_days": 5, "planned_days": 2, "unplanned_days": 3, "lop_people": [], "lop_days": 0}, "synexa_pt": {"headcount": 1, "names": ["Kiran"], "hours": 108.0}, "vils": {"headcount": 6, "hours": 327.45}, "ccc": {"headcount": 5, "hours": 42.25}, "anomalies": [{"severity": "flag", "name": "Jay", "role": "Associate Director \u2013 Sales", "utilisation_pct": 18.48, "detail": "18.5% utilisation", "status": "previously communicated to management \u2014 working on non-DSR-scope activity, management aware"}, {"severity": "watch", "name": "Srikar", "role": "Backend Developer", "utilisation_pct": 105.03, "detail": "105.0% utilisation", "status": "Watch band (105-120%) \u2014 no action needed, flagged for visibility"}, {"severity": "watch", "name": "Kartheek", "role": "Technical Support Specialist", "utilisation_pct": 107.47, "detail": "107.5% utilisation", "status": "Watch band (105-120%) \u2014 no action needed, flagged for visibility"}, {"severity": "note", "name": "Kiran", "role": "Lead QA Engineer", "utilisation_pct": null, "detail": "108h logged in DSR vs. 100h reported", "status": "DM override pending discussion with Kiran"}], "cover_anomalies": [{"severity": "flag", "name": "Jay", "role": "Associate Director \u2013 Sales", "utilisation_pct": 18.48, "detail": "18.5% utilisation", "status": "previously communicated to management \u2014 working on non-DSR-scope activity, management aware"}]}, "project_meta": {"Nxtagent Product": {"display": "Nxtagent Product", "bucket": "Core", "management_led": false}, "Client Bespoke Projects": {"display": "Client Bespoke Projects", "bucket": "Core", "management_led": false}, "Internal Operations": {"display": "Internal Operations", "bucket": "Operational", "management_led": false}, "Internal Tools": {"display": "Internal Tools", "bucket": "Operational", "management_led": false}, "Sales & Business Development": {"display": "Sales & BD", "bucket": "Operational", "management_led": false}, "HR Product": {"display": "EliteHR", "bucket": "Seeding", "management_led": true}}, "employee_meta": {"Vatsav": {"role": "Product Manager", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 185.0, "util_pct": 100.54, "band": "healthy", "avail": 184}, "Srivani": {"role": "Business Analyst", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 170.0, "util_pct": 92.39, "band": "healthy", "avail": 184}, "Nikhil": {"role": "Business Analyst", "entity": "Synexa", "type": "Full Time", "leaves": 2, "lvtype": "1x CL, 1x SL", "lop_applied": false, "logged": 169.0, "util_pct": 100.6, "band": "healthy", "avail": 168}, "Rahul B": {"role": "UI/UX Designer", "entity": "Synexa", "type": "Full Time", "leaves": 2, "lvtype": "1x CL, 1x SL", "lop_applied": false, "logged": 166.75, "util_pct": 99.26, "band": "healthy", "avail": 168}, "Rahul P": {"role": "Front end Developer", "entity": "Synexa", "type": "Full Time", "leaves": 1, "lvtype": "1x SL", "lop_applied": false, "logged": 183.25, "util_pct": 104.12, "band": "healthy", "avail": 176}, "Srikar": {"role": "Backend Developer", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 193.25, "util_pct": 105.03, "band": "watch", "avail": 184}, "Ram Charan": {"role": "QA Lead", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 161.95, "util_pct": 88.02, "band": "healthy", "avail": 184}, "Kartheek": {"role": "Technical Support Specialist", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 197.75, "util_pct": 107.47, "band": "watch", "avail": 184}, "Praneeth": {"role": "Delivery Manager", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 186.0, "util_pct": 101.09, "band": "healthy", "avail": 184}, "Jay": {"role": "Associate Director \u2013 Sales", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 34.0, "util_pct": 18.48, "band": "flag", "avail": 184}, "Vikas": {"role": "Operations Manager", "entity": "Synexa", "type": "Full Time", "leaves": 0, "lvtype": "", "lop_applied": false, "logged": 176.6, "util_pct": 95.98, "band": "healthy", "avail": 184}, "Manasa": {"role": "QA Engineer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 152.7, "util_pct": 0, "band": null}, "Bhanu": {"role": "Developer", "entity": "VILS", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 174.75, "util_pct": 0, "band": null}, "Chandra": {"role": "Finance", "entity": "\u2014", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 45.0, "util_pct": 0, "band": null}, "Naveen": {"role": "Content", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 9.0, "util_pct": 0, "band": null}, "Mini": {"role": "HR", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 2.25, "util_pct": 0, "band": null}, "Srinivasan ITAdmin": {"role": "IT Admin", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 12.5, "util_pct": 0, "band": null}, "Rayana": {"role": "TechOps", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 8.5, "util_pct": 0, "band": null}, "Pavan": {"role": "Operations", "entity": "CCC", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 10.0, "util_pct": 0, "band": null}, "Kiran": {"role": "Lead QA Engineer", "entity": "Synexa", "type": "Part Time", "leaves": 0, "lvtype": "\u2014", "lop_applied": false, "logged": 108.0, "util_pct": 0, "band": null}}, "per_employee_tier_mix": {"Vatsav": {"VA": 185.0, "VE": 0.0, "NVA": 0.0}, "Srivani": {"VA": 91.0, "VE": 79.0, "NVA": 0.0}, "Nikhil": {"VA": 143.0, "VE": 26.0, "NVA": 0.0}, "Rahul B": {"VA": 135.5, "VE": 31.25, "NVA": 0.0}, "Rahul P": {"VA": 143.75, "VE": 39.5, "NVA": 0.0}, "Srikar": {"VA": 184.5, "VE": 8.75, "NVA": 0.0}, "Ram Charan": {"VA": 135.25, "VE": 26.7, "NVA": 0.0}, "Kartheek": {"VA": 168.25, "VE": 29.5, "NVA": 0.0}, "Praneeth": {"VA": 186.0, "VE": 0.0, "NVA": 0.0}, "Jay": {"VA": 34.0, "VE": 0.0, "NVA": 0.0}, "Vikas": {"VA": 163.1, "VE": 13.5, "NVA": 0.0}, "Chandra": {"VA": 0.0, "VE": 45.0, "NVA": 0.0}, "Mini": {"VA": 0.0, "VE": 2.25, "NVA": 0.0}, "Srinivasan ITAdmin": {"VA": 0.0, "VE": 0.0, "NVA": 12.5}, "Rayana": {"VA": 8.5, "VE": 0.0, "NVA": 0.0}, "Pavan": {"VA": 0.0, "VE": 10.0, "NVA": 0.0}, "Naveen": {"VA": 9.0, "VE": 0.0, "NVA": 0.0}, "Manasa": {"VA": 131.95, "VE": 20.75, "NVA": 0.0}, "Bhanu": {"VA": 148.25, "VE": 26.5, "NVA": 0.0}}, "unattributed_hours": {"total": 155.25, "note": "Daily Standup / Status Call hours span all active projects and are intentionally left unattributed to any single project (locked rule, master doc \u00a721.5). Counted in Value-tier totals and the funnel; excluded from both heatmaps and the Projects view."}}</script>
 
 <script>
 'use strict';
@@ -615,9 +561,7 @@ const fmtNum = n => Number(n).toLocaleString(undefined,{maximumFractionDigits:0}
 let FN_MODE='overall';
 let ACTIVE_DRILL=null, ACTIVE_BAR=null, ACTIVE_TIER='VA';
 let EP_MODE='person', DP_MODE='project';
-const numW=n=>({12:'twelve',22:'twenty-two',24:'twenty-four',6:'six',9:'nine',5:'five',4:'four',3:'three',2:'two',1:'one',8:'eight'}[n]||String(n));
 
-/* ═══ COVER ═══ */
 function renderCover(){
   const hc=D.headcount;
   const totalHc=hc.Synexa+hc.VILS+hc.CCC;
@@ -645,23 +589,19 @@ function renderCover(){
       <div class="cover-stat-s">projects in flight</div>
     </div>`;
   const notes=[];
-  for(const a of D.auth_summary.anomalies){
-    notes.push(`<div class="item"><span class="marker">·</span><div><strong>${a.name}</strong> · ${a.role} — ${a.detail} <span class="ann">${a.status}</span></div></div>`);
-  }
-  const lop=D.auth_summary.synexa_ft.lop_people;
-  if(lop.length){
-    notes.push(`<div class="item"><span class="marker">·</span><div><strong>${lop.join(', ')}</strong> · ${D.auth_summary.synexa_ft.lop_days} days LOP applied <span class="ann">intern policy — all leaves are LOP</span></div></div>`);
+  const coverAnoms = D.auth_summary.cover_anomalies || [];
+  for(const a of coverAnoms){
+    const cls = a.severity==='flag'?'flag':a.severity==='watch'?'watch':'';
+    notes.push(`<div class="item"><span class="marker ${cls}">·</span><div><strong>${a.name}</strong> · ${a.role} — ${a.detail} <span class="ann">${a.status}</span></div></div>`);
   }
   document.getElementById('coverNotes').innerHTML=notes.length?notes.join(''):'<div class="item"><span class="marker">·</span><div>No anomalies this cycle</div></div>';
 }
 
-/* ═══ SANKEY FUNNEL ═══ */
 function renderFunnel(){
   const w=D.waterfall;
   const std=w.standard_pool;
   const bars=w.bars;
 
-  // Layout
   const SVG_W=1100, SVG_H=360;
   const FX=70, FW=780;
   const FLH=280, FRH=130;
@@ -672,7 +612,6 @@ function renderFunnel(){
   const VW=110, VH=110;
   const VY=MID-VH/2;
 
-  // Stage 5 = VA only
   const vaSeg=bars[4].segments.find(s=>s.tier==='VA');
   const vaHrs=vaSeg.hours;
 
@@ -719,13 +658,12 @@ function renderFunnel(){
     svg+=`</g>`;
   }
 
-  // Connector + Vision result block (static, non-clickable)
   svg+=`<line x1="${FX+FW+2}" y1="${MID}" x2="${VX-2}" y2="${MID}" class="fn-trap-connector" />`;
   svg+=`<g class="fn-vision-block">`;
   svg+=`<rect x="${VX}" y="${VY}" width="${VW}" height="${VH}" rx="3" class="fn-vision-rect" />`;
   svg+=`<text class="fn-vision-label"   x="${VX+VW/2}" y="${VY+22}">Vision aligned</text>`;
   svg+=`<text class="fn-vision-pending" x="${VX+VW/2}" y="${VY+VH/2+8}">—</text>`;
-  svg+=`<text class="fn-vision-foot"    x="${VX+VW/2}" y="${VY+VH-14}">not run this cycle</text>`;
+  svg+=`<text class="fn-vision-foot"    x="${VX+VW/2}" y="${VY+VH-14}">pending Stage 2</text>`;
   svg+=`</g>`;
   svg+=`</svg>`;
 
@@ -734,42 +672,6 @@ function renderFunnel(){
   const contractorHrs=D.total_hours - D.synexa_ft_logged;
   const contractorHc=D.headcount.VILS + D.headcount.CCC + D.auth_summary.synexa_pt.headcount;
   document.getElementById('fnContractorNote').innerHTML=`<em>Plus</em> <strong>${fmt(contractorHrs)} h</strong> delivered by ${contractorHc} contractors and part-timers (VILS, CCC, Synexa PT). The funnel above is Synexa Full-Time only — contractors don't have a standard pool to drain. See the <strong>Projects view</strong> for per-project distribution.`;
-}
-
-function flowPath(x1, y1t, y1b, x2, y2t, y2b){
-  const dx=(x2-x1)/2;
-  return `M ${x1},${y1t} C ${x1+dx},${y1t} ${x2-dx},${y2t} ${x2},${y2t} L ${x2},${y2b} C ${x2-dx},${y2b} ${x1+dx},${y1b} ${x1},${y1b} Z`;
-}
-
-function stageLabel(id){
-  const labels={1:'Standard hours',2:'After planned leave',3:'Available',4:'Utilised',5:'VA · VE · NVA',6:'Vision aligned'};
-  return labels[id]||'';
-}
-
-function cssVar(name){
-  const s=getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return s || '#fff';
-}
-
-function sameGroup(barId, active){
-  if(active===null) return false;
-  if([2,3].includes(barId) && [2,3].includes(active)) return true;
-  return barId===active;
-}
-
-function flowMuted(aId, bId, active){
-  if(active===null) return false;
-  // Capacity drills (2,3): un-fade flows 1→2 and 2→3
-  if([2,3].includes(active)){
-    return !((aId===1 && bId===2) || (aId===2 && bId===3));
-  }
-  // Utilisation (4): un-fade 3→4
-  if(active===4) return !(aId===3 && bId===4);
-  // Value (5): un-fade 4→5 fork
-  if(active===5) return !(aId===4 && bId===5);
-  // Vision (6): only its dashed connector is shown separately
-  if(active===6) return true;
-  return aId !== active && bId !== active;
 }
 
 function onBarClick(barId, drill){
@@ -817,15 +719,9 @@ function renderCapacityDrill(){
     <div class="r"><span>Standard pool</span><span class="v">${fmt(c.standard_pool_hrs)} h</span></div>
     <div class="r"><span>Planned leave (CL)</span><span class="v">−${fmt(c.planned_total_hrs)} h</span></div>
     <div class="r tot"><span>After planned</span><span class="v">${fmt(c.standard_pool_hrs-c.planned_total_hrs)} h</span></div>`;
-  const lopHtml=c.lop_people.length?`
-    <div class="cap-lop">
-      <div class="cap-lop-h">LOP · financial dimension</div>
-      <strong>${c.lop_people.join(', ')}</strong> — ${c.lop_days_total} days no-pay
-      <em>Intern policy — all leaves are LOP. Orthogonal to planned/unplanned.</em>
-    </div>`:'';
   const fromLabel=ACTIVE_BAR===2?'From Stage 2 · After Planned Leave':'From Stage 3 · Available Hours';
   const sub=showUnplanned?
-    'Available = Standard pool minus all leave (planned + unplanned). LOP is a separate financial dimension.':
+    'Available = Standard pool minus all leave (planned + unplanned).':
     'After planned leave = Standard pool minus pre-approved casual leave. Unplanned leave is added in the next stage.';
   return `
     <div class="drill-head">
@@ -846,10 +742,9 @@ function renderCapacityDrill(){
           <div class="cap-block-l">Capacity math</div>
           <div class="cap-math">${mathRows}</div>
         </div>
-        ${lopHtml}
       </div>
     </div>
-    <div class="cap-policy"><strong>RAG flags not shown this cycle.</strong> Per-employee leave allowances haven't been formalised yet — raw counts only. Once HR finalises monthly allowance per leave type, this section will gain red/amber/green ratios against allowance.</div>`;
+    <div class="cap-policy"><strong>No LOP this cycle.</strong> All leave taken was within standard CL/SL allowance.</div>`;
 }
 
 function renderUtilisationDrill(){
@@ -859,23 +754,11 @@ function renderUtilisationDrill(){
       <div>
         <div class="drill-eyebrow">From Stage 4 · Utilised</div>
         <div class="drill-title">Utilisation — what kind of work</div>
-        <div class="drill-sub">Quality lens: splits hours by how the work was triggered. Reactive is a category, not a value tier.</div>
+        <div class="drill-sub">Quality lens: splits hours by how the work was triggered.</div>
       </div>
       <button class="drill-close" onclick="closeDrill()">Close</button>
     </div>
-    <div>
-      <div class="util-stack">
-        <div class="sg planned" style="width:${u.planned_pct}%">Planned ${u.planned_pct.toFixed(1)}%</div>
-        <div class="sg reactive" style="width:${u.reactive_pct}%">Reactive ${u.reactive_pct.toFixed(1)}%</div>
-        <div class="sg blocked" style="width:${u.blocked_pct}%">${u.blocked_pct>3?'Blocked '+u.blocked_pct.toFixed(1)+'%':''}</div>
-      </div>
-      <div class="util-stack-leg">
-        <div class="util-stack-leg-i"><span class="sw" style="background:var(--va)"></span>Planned · <span class="v">${fmt(u.planned_hrs)} h</span></div>
-        <div class="util-stack-leg-i"><span class="sw" style="background:#D9A656"></span>Reactive · <span class="v">${fmt(u.reactive_hrs)} h</span></div>
-        <div class="util-stack-leg-i"><span class="sw" style="background:var(--ink-2)"></span>Blocked · <span class="v">${fmt(u.blocked_hrs)} h</span></div>
-      </div>
-    </div>
-    <div class="util-explain"><strong>Reactive ≠ bad.</strong> Reactive is expected for support, ops, and managers. Above sixty percent reactive may signal upstream planning gaps. Below twenty percent for support roles may signal under-engagement.</div>`;
+    <div class="util-notclass">${u.note}<br><br><strong>This section is intentionally left blank rather than estimated.</strong></div>`;
 }
 
 function renderValueDrill(){
@@ -883,6 +766,9 @@ function renderValueDrill(){
   const tva=v.VA.total_hrs, tve=v.VE.total_hrs, tnva=v.NVA.total_hrs;
   const ttotal=tva+tve+tnva;
   const vaPct=tva/ttotal*100, vePct=tve/ttotal*100, nvaPct=tnva/ttotal*100;
+  const attribVA=v.VA.projects.reduce((s,p)=>s+p.hours,0);
+  const attribVE=v.VE.projects.reduce((s,p)=>s+p.hours,0);
+  const gapVE=tve-attribVE, gapVA=tva-attribVA;
   return `
     <div class="drill-head">
       <div>
@@ -898,7 +784,7 @@ function renderValueDrill(){
         <div class="sg ve" style="width:${vePct}%">${vePct>=8?`VE ${vePct.toFixed(1)}%`:'VE'}</div>
         <div class="sg nva" style="width:${Math.max(nvaPct,0.5)}%">${nvaPct>=8?`NVA ${nvaPct.toFixed(1)}%`:''}</div>
       </div>
-      <div class="val-kt"><strong>${fmt(v.kt_flip_hrs)} h</strong> of Internal Meeting / Sync flipped from VE to VA as knowledge-transfer sessions (DM scrub). NVA appears near zero because team-lunch and celebration rows aren't logged in DSR by policy.</div>
+      <div class="val-kt">"Internal Meeting / Sync" hours are split 50% VA / 50% VE mechanically each cycle (KT-flip rule, computed on hours). NVA reads zero — team lunches and celebrations aren't logged in DSR by policy.</div>
     </div>
     <div class="val-pills" id="valPills">
       <button class="val-pill ${ACTIVE_TIER==='VA'?'active':''}" data-tier="VA">
@@ -915,7 +801,8 @@ function renderValueDrill(){
       </button>
     </div>
     <div class="val-bdh" id="valBdH">${ACTIVE_TIER} — where the hours landed</div>
-    <div class="val-bd" id="valBd"></div>`;
+    <div class="val-bd" id="valBd"></div>
+    <div class="val-gap"><strong>Note:</strong> project breakdown totals below won't sum exactly to the tier total above — ${fmt(gapVE)} h of VE and ${fmt(gapVA)} h of VA come from Daily Standup / Status Call rows that have no single project attached (see Effort Distribution section).</div>`;
 }
 
 function wireValuePills(){
@@ -936,7 +823,7 @@ function renderValueBreakdown(){
   const c=document.getElementById('valBd');
   if(!c) return;
   if(!v.projects.length){
-    c.innerHTML='<div class="val-empty">No projects in this tier this cycle. NVA covers team lunches, celebrations, onboarding events — not logged in DSR by policy.</div>';
+    c.innerHTML='<div class="val-empty">No projects in this tier this cycle.</div>';
     return;
   }
   const max=Math.max(...v.projects.map(p=>p.hours));
@@ -973,7 +860,7 @@ function renderStrategyDrill(){
         <div class="strat-bucket-n">${b.name}</div>
         <div class="strat-bucket-t">${fmt0(b.total_hrs)} h<span class="pct">${b.pct_of_org.toFixed(1)}%</span></div>
       </div>
-      <div class="strat-bucket-meta">${b.headcount} contributors · ${b.projects.length} projects</div>
+      <div class="strat-bucket-meta">${b.projects.length} projects</div>
       <div class="strat-bucket-projs">${projs}</div>
     </div>`;
   }).join('');
@@ -982,7 +869,7 @@ function renderStrategyDrill(){
       <div>
         <div class="drill-eyebrow">From Stage 6 · Vision aligned</div>
         <div class="drill-title">Strategy — alignment of effort</div>
-        <div class="drill-sub">Top-down view (vision priorities, pending June targets) and bottom-up view (revenue buckets).</div>
+        <div class="drill-sub">Top-down view (vision priorities, pending Sprint Planning Stage 2) and bottom-up view (revenue buckets).</div>
       </div>
       <button class="drill-close" onclick="closeDrill()">Close</button>
     </div>
@@ -999,7 +886,6 @@ function renderStrategyDrill(){
     </div>`;
 }
 
-/* ═══ HEATMAPS ═══ */
 function hmClass(pct, mode){
   if(pct===0) return 'hm-empty';
   if(mode==='org'){
@@ -1016,7 +902,6 @@ function hmClass(pct, mode){
     if(pct<100) return 'hm-l4';
     return 'hm-l5';
   }
-  // project
   if(pct<=10) return 'hm-l1';
   if(pct<=25) return 'hm-l2';
   if(pct<=50) return 'hm-l3';
@@ -1148,14 +1033,14 @@ function renderAuth(){
         <div>Available pool · <span class="num">${fmt(a.synexa_ft.available_hrs)} h</span></div>
         <div>Utilisation · <span class="num">${a.synexa_ft.utilisation_pct.toFixed(1)}%</span></div>
         <div>Leave · <span class="num">${a.synexa_ft.leave_total_days} d</span> (${a.synexa_ft.planned_days} planned · ${a.synexa_ft.unplanned_days} unplanned)</div>
-        ${a.synexa_ft.lop_people.length?`<div class="lop">LOP · <span class="num" style="color:var(--nva)">${a.synexa_ft.lop_days} d</span> · ${a.synexa_ft.lop_people.join(', ')}</div>`:'<div>No LOP this cycle</div>'}
+        <div>No LOP this cycle</div>
       </div>
     </div>
     <div class="auth-block vils">
       <div class="auth-block-h">VILS + Synexa Part-Time</div>
       <div class="auth-block-v">${a.vils.headcount+a.synexa_pt.headcount}<span class="sm">${fmt0(a.vils.hours+a.synexa_pt.hours)} h logged</span></div>
       <div class="auth-block-rows">
-        <div>VILS · <span class="num">${a.vils.headcount} pax · ${fmt(a.vils.hours)} h</span></div>
+        <div>VILS · <span class="num">${a.vils.headcount} pax · ${fmt(a.vils.hours)} h</span> (2 active this cycle: Manasa, Bhanu)</div>
         <div>Synexa PT · <span class="num">${a.synexa_pt.headcount} pax · ${fmt(a.synexa_pt.hours)} h</span> (${a.synexa_pt.names.join(', ')||'—'})</div>
       </div>
     </div>
@@ -1167,17 +1052,15 @@ function renderAuth(){
   if(a.anomalies.length){
     document.getElementById('authAnom').innerHTML=`
       <div class="auth-anom">
-        <div class="auth-anom-h">Anomalies · ${a.anomalies.length} flagged</div>
-        ${a.anomalies.map(an=>`<div class="auth-anom-i"><strong>${an.name}</strong> · ${an.role} — ${an.detail}${an.status?`<span class="st">${an.status}</span>`:''}</div>`).join('')}
+        <div class="auth-anom-h">Anomalies &amp; notes · ${a.anomalies.length} flagged</div>
+        ${a.anomalies.map(an=>`<div class="auth-anom-i"><strong>${an.name}</strong> · ${an.role} — ${an.detail}<span class="st">${an.status}</span></div>`).join('')}
       </div>`;
   }
 }
 
-/* ═══ PROJECTS VIEW ═══ */
 function renderProjectsView(){
   const pem=D.project_employee_heatmap, meta=D.project_meta;
 
-  // Per-project tier mix
   const tierMix={};
   for(const tier of ['VA','VE','NVA']){
     for(const p of D.drills.value[tier].projects){
@@ -1186,7 +1069,6 @@ function renderProjectsView(){
     }
   }
 
-  // Bucket totals for pie
   const grouped={Core:[],Seeding:[],Operational:[]};
   const bucketTotals={Core:0,Seeding:0,Operational:0};
   for(const p of pem.projects){
@@ -1195,7 +1077,7 @@ function renderProjectsView(){
     grouped[m.bucket].push(p);
     bucketTotals[m.bucket]+=pem.project_totals[p]||0;
   }
-  const orgTotal=D.total_hours;
+  const orgTotal=pem.grand_total;
 
   renderPie(bucketTotals, orgTotal);
 
@@ -1212,7 +1094,7 @@ function renderProjectsView(){
             <div class="pv-bucket-n">${bucket}</div>
           </div>
           <div class="pv-bucket-stat">
-            <span class="n">${fmt0(bTotal)} h</span> · ${projects.length} ${projects.length===1?'stream':'streams'} · ${(bTotal/orgTotal*100).toFixed(1)}% of org
+            <span class="n">${fmt0(bTotal)} h</span> · ${projects.length} ${projects.length===1?'stream':'streams'} · ${(bTotal/orgTotal*100).toFixed(1)}% of attributed hours
           </div>
         </div>
         <div class="pv-cards">
@@ -1225,51 +1107,43 @@ function renderProjectsView(){
 
 function renderPie(bucketTotals, orgTotal){
   const SIZE=320, CX=SIZE/2, CY=SIZE/2;
-  const R=130, IR=72;  // donut with inner hole for total
+  const R=130, IR=72;
   const colors={Core:'var(--core)', Seeding:'var(--seeding)', Operational:'var(--operational)'};
-  const buckets=['Core','Operational','Seeding'];  // Core first, then biggest, then smallest
+  const buckets=['Core','Operational','Seeding'];
 
-  let cumAngle=-Math.PI/2;  // Start at top
+  let cumAngle=-Math.PI/2;
   const segs=[];
   for(const b of buckets){
     const v=bucketTotals[b];
-    if(v===0) continue;
+    if(!v) continue;
     const frac=v/orgTotal;
     const angle=frac*Math.PI*2;
     segs.push({name:b, value:v, frac, startAngle:cumAngle, endAngle:cumAngle+angle, color:colors[b]});
     cumAngle+=angle;
   }
 
-  // Build paths for donut segments
   let svg=`<svg class="pv-pie-svg" viewBox="0 0 ${SIZE} ${SIZE}" xmlns="http://www.w3.org/2000/svg">`;
   for(const seg of segs){
-    const midA=(seg.startAngle+seg.endAngle)/2;
-    const explodeDx=Math.cos(midA)*6;
-    const explodeDy=Math.sin(midA)*6;
     const x1=CX+Math.cos(seg.startAngle)*R, y1=CY+Math.sin(seg.startAngle)*R;
     const x2=CX+Math.cos(seg.endAngle)*R, y2=CY+Math.sin(seg.endAngle)*R;
     const x3=CX+Math.cos(seg.endAngle)*IR, y3=CY+Math.sin(seg.endAngle)*IR;
     const x4=CX+Math.cos(seg.startAngle)*IR, y4=CY+Math.sin(seg.startAngle)*IR;
     const largeArc=(seg.endAngle-seg.startAngle)>Math.PI?1:0;
     const path=`M ${x1} ${y1} A ${R} ${R} 0 ${largeArc} 1 ${x2} ${y2} L ${x3} ${y3} A ${IR} ${IR} 0 ${largeArc} 0 ${x4} ${y4} Z`;
-    svg+=`<path d="${path}" fill="${seg.color}" class="pv-pie-seg" data-bucket="${seg.name}" 
-      transform="translate(0 0)" 
-      onmouseover="onPieHover('${seg.name}', ${explodeDx}, ${explodeDy})"
-      onmouseout="onPieOut('${seg.name}')" />`;
+    svg+=`<path d="${path}" fill="${seg.color}" class="pv-pie-seg" data-bucket="${seg.name}" />`;
   }
-  // Center label
   svg+=`<text class="pv-pie-center-n" x="${CX}" y="${CY-6}">${fmt0(orgTotal)}</text>`;
-  svg+=`<text class="pv-pie-center" x="${CX}" y="${CY+18}">total hours</text>`;
+  svg+=`<text class="pv-pie-center" x="${CX}" y="${CY+18}">attributed hours</text>`;
   svg+='</svg>';
   document.querySelector('.pv-pie-wrap').innerHTML=svg;
 
-  // Legend
   let lg=`<div class="pv-legend-h">Allocation</div>`;
   for(const b of ['Core','Operational','Seeding']){
     const v=bucketTotals[b];
+    if(!v) continue;
     const frac=v/orgTotal;
     const c=colors[b];
-    lg+=`<div class="pv-legend-item" data-bucket="${b}" onmouseover="onLegendHover('${b}')" onmouseout="onLegendOut('${b}')">
+    lg+=`<div class="pv-legend-item" data-bucket="${b}">
       <div class="pv-legend-sw" style="background:${c}"></div>
       <div class="pv-legend-name">${b}</div>
       <div class="pv-legend-pct">${(frac*100).toFixed(1)}%</div>
@@ -1278,41 +1152,6 @@ function renderPie(bucketTotals, orgTotal){
   }
   document.getElementById('pvLegend').innerHTML=lg;
 }
-
-window.onPieHover=function(bucket, dx, dy){
-  document.querySelectorAll('.pv-pie-seg').forEach(s=>{
-    if(s.dataset.bucket===bucket){
-      s.setAttribute('transform', `translate(${dx} ${dy})`);
-    }
-  });
-  document.querySelectorAll('.pv-legend-item').forEach(i=>{
-    i.classList.toggle('highlight', i.dataset.bucket===bucket);
-  });
-};
-window.onPieOut=function(bucket){
-  document.querySelectorAll('.pv-pie-seg').forEach(s=>{
-    s.setAttribute('transform', 'translate(0 0)');
-  });
-  document.querySelectorAll('.pv-legend-item').forEach(i=>i.classList.remove('highlight'));
-};
-window.onLegendHover=function(bucket){
-  document.querySelectorAll('.pv-pie-seg').forEach(s=>{
-    if(s.dataset.bucket===bucket){
-      const seg=s;
-      // Compute explode direction from path - approximation: use same dx/dy strategy
-      // Easier: just brighten
-      s.style.filter='brightness(1.2)';
-      s.style.transform='scale(1.03)';
-      s.style.transformOrigin='160px 160px';
-    }
-  });
-};
-window.onLegendOut=function(bucket){
-  document.querySelectorAll('.pv-pie-seg').forEach(s=>{
-    s.style.filter='';
-    s.style.transform='';
-  });
-};
 
 function renderProjectCard(rawName, tierMix){
   const pem=D.project_employee_heatmap;
@@ -1339,7 +1178,6 @@ function renderProjectCard(rawName, tierMix){
   if(vePct>0) tierLine.push(`<span class="t ve">VE ${vePct.toFixed(0)}%</span>`);
   if(nvaPct>0) tierLine.push(`<span class="t nva">NVA ${nvaPct.toFixed(0)}%</span>`);
 
-  // Name chips — no hours
   const chips=contribs.map(c=>`<span class="pv-chip">${c.name}<span class="ent">${c.entity}</span></span>`).join('');
 
   return `
@@ -1362,7 +1200,11 @@ function renderProjectCard(rawName, tierMix){
     </div>`;
 }
 
-/* ═══ DRILL-DOWN VIEW (DM) ═══ */
+function bandOf(m){
+  if(m.band) return m.band;
+  return null;
+}
+
 function renderDrillDownView(){
   const ftPeople=Object.entries(D.employee_meta).filter(([n,m])=>m.entity==='Synexa'&&m.type==='Full Time').sort((a,b)=>a[0].localeCompare(b[0]));
   const contractors=Object.entries(D.employee_meta).filter(([n,m])=>m.entity!=='Synexa'||m.type==='Part Time').sort((a,b)=>{
@@ -1370,7 +1212,6 @@ function renderDrillDownView(){
     return a[0].localeCompare(b[0]);
   });
 
-  // Synexa FT table
   let ftRows='';
   for(const [name, m] of ftPeople){
     const mix=D.per_employee_tier_mix[name]||{VA:0,VE:0,NVA:0};
@@ -1378,14 +1219,16 @@ function renderDrillDownView(){
     const vaPct=total?(mix.VA/total*100):0;
     const vePct=total?(mix.VE/total*100):0;
     const nvaPct=total?(mix.NVA/total*100):0;
-    const isAnom=m.util_pct<60;
+    const band=bandOf(m);
+    const rowCls=band==='flag'?'flag-row':band==='watch'?'watch-row':'';
+    const bandTag=band==='flag'?'<span class="dm-band-tag flag">Flag</span>':band==='watch'?'<span class="dm-band-tag watch">Watch</span>':'';
     ftRows+=`
-      <tr class="${m.lop_applied?'lop-row':''} ${isAnom?'anom-row':''}">
-        <td>${name}${m.lop_applied?'<span class="dm-lop-tag">LOP</span>':''}</td>
+      <tr class="${rowCls}">
+        <td>${name}${bandTag}</td>
         <td>${m.role}</td>
         <td class="num">${m.leaves||0} d${m.lvtype?` <span style="color:var(--muted);font-size:10px">(${m.lvtype.trim()})</span>`:''}</td>
         <td class="num">${fmt(m.logged)} h</td>
-        <td class="num" style="color:${m.util_pct<60?'var(--nva)':m.util_pct>110?'var(--accent)':'var(--ink)'}">${m.util_pct.toFixed(1)}%</td>
+        <td class="num">${m.util_pct.toFixed(1)}%</td>
         <td>
           <div class="dm-tier-mini">
             <div class="sg va" style="width:${vaPct}%"></div>
@@ -1405,7 +1248,6 @@ function renderDrillDownView(){
     <tbody>${ftRows}</tbody>`;
   document.getElementById('dmFTStat').innerHTML=`<span class="n">${ftPeople.length}</span> people · sorted A→Z`;
 
-  // Contractors table
   let cRows='';
   for(const [name, m] of contractors){
     const mix=D.per_employee_tier_mix[name]||{VA:0,VE:0,NVA:0};
@@ -1418,7 +1260,7 @@ function renderDrillDownView(){
       <tr>
         <td>${name}</td>
         <td>${m.role}</td>
-        <td><span class="ent-tag" style="display:inline-block;font-family:var(--mono);font-size:9px;color:var(--muted);background:var(--card-2);padding:2px 6px;border-radius:2px;letter-spacing:.06em;text-transform:uppercase">${m.entity}</span> ${m.type}</td>
+        <td><span class="ent-tag">${m.entity}</span> ${m.type}</td>
         <td class="num">${fmt(m.logged)} h</td>
         <td>
           <div class="dm-tier-mini">
@@ -1429,6 +1271,7 @@ function renderDrillDownView(){
           <div class="dm-tier-pcts">
             <span class="va">VA ${vaPct.toFixed(0)}%</span>
             ${vePct>0?`<span class="ve">VE ${vePct.toFixed(0)}%</span>`:''}
+            ${nvaPct>0?`<span class="nva">NVA ${nvaPct.toFixed(0)}%</span>`:''}
           </div>
         </td>
       </tr>`;
@@ -1443,7 +1286,6 @@ function renderDrillDownView(){
   document.getElementById('dmContractorStat').innerHTML=`<span class="n">${cCount}</span> active contributors`;
 }
 
-/* ═══ TOGGLE + MODE ═══ */
 function wireToggle(){
   document.querySelectorAll('#viewToggle .vt-btn').forEach(b=>{
     b.addEventListener('click',()=>{
